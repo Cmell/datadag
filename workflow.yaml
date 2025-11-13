@@ -1,0 +1,15 @@
+version: "0.1"
+nodes:
+  - id: load_users
+    language: python
+    script: runners/python/run_node.py
+    outputs:
+      - id: users_tbl
+        format: parquet
+  - id: clean_users
+    language: python
+    script: runners/python/run_node.py
+    inputs: [users_tbl]
+    outputs:
+      - id: users_clean
+        format: parquet
